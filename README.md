@@ -1,73 +1,52 @@
 # 해답 — SEA THE ANSWER
 
-**선내 문서의 근거와 운항 기록을 연결하는 선박 업무 지원 앱입니다.**
+**정호영(cxo-ca) · LLM Agent / 백엔드**  
+동국대학교 캡스톤디자인 4팀 · **2026년 12월 17일 최종보고서 및 발표 완료**
 
-문서 검색에서 끝나지 않고, 근거 확인 → 운항 정보 조회 → 보고서 초안 → 관리자 검토·승인까지 하나의 업무 흐름으로 연결합니다.
+해답은 선원이 해사 규정과 운항 기록을 조회하고, 근거와 계산 조건을 확인하며, 보고서 초안을 작성할 수 있는 업무지원 시스템입니다. 이 개인 포크의 `main`은 기여 기록을 담고 있습니다. 설치·실행은 [팀 저장소 README](https://github.com/dudco/sea-the-answer#readme)를 참고하세요.
 
-**정호영 · Backend & AI Integration**  
-`Python` `FastAPI` `PostgreSQL` `LLM API` `pytest` `Playwright` `Docker Compose`
+[프로필](https://github.com/cxo-ca) · [팀 저장소](https://github.com/dudco/sea-the-answer) · [작성한 PR 목록](https://github.com/dudco/sea-the-answer/pulls?q=is%3Apr+author%3Acxo-ca) · [시스템 구조](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/docs/architecture.md)
 
-[팀 코드·실행 안내](https://github.com/dudco/sea-the-answer) · [개인 PR 목록](https://github.com/dudco/sea-the-answer/pulls?q=is%3Apr+author%3Acxo-ca) · [시스템 구조](https://github.com/dudco/sea-the-answer/blob/main/docs/architecture.md)
+## 개인 기여
 
-> 이 저장소는 팀 프로젝트의 **개인 기여 안내용 포크**입니다. 이 저장소의 `main`에는 README만 있으며, 실행 가능한 최신 통합 코드는 [dudco/sea-the-answer](https://github.com/dudco/sea-the-answer)에서 관리합니다. 아래 기여는 제가 작성한 PR을 기준으로 정리했습니다. **PR 상태 확인: 2026-11-18.**
+팀 저장소에 병합된 제 PR 12건을 작업 영역별로 정리했습니다.
 
-## 팀에 반영된 개인 기여
-
-| 해결한 문제 | 구현과 결과 | 코드·검토 기록 |
+| 영역 | 구현한 내용 | 팀에 병합된 PR |
 |---|---|---|
-| 검색·계산·보고서가 분리된 초기 서비스 흐름 | 문서 수집·검색, 근거 확인, 보고서 저장, 운항 계산 API와 화면을 연결한 초기 MVP를 구현했습니다. | [#1 · 병합](https://github.com/dudco/sea-the-answer/pull/1) |
-| API·DB 전환과 데이터 변경의 안정성 | 기존 API를 FastAPI로 이전하고 PostgreSQL 초기 스키마·SQLite 이전 도구·`uv` 실행 환경을 구성했습니다. 백업·복구와 동시 수정 충돌 검사를 추가했습니다. | [#7 · 병합](https://github.com/dudco/sea-the-answer/pull/7) |
-| 특정 모델 공급자에 고정된 호출 | OpenAI 호환 Chat Completions 설정과 공급자별 인증키 분리를 구현했습니다. JSON·원문 인용 검증과 실패 시 발췌 전환을 유지했습니다. | [#13 · 병합](https://github.com/dudco/sea-the-answer/pull/13) |
-| 로그인 없는 업무 조회와 공용 관리자 계정 의존 | 선원·관리자 개인 로그인, 최초 비밀번호 변경, 세션 만료·회수와 서버 권한 검사를 구현했습니다. 자기 보고서 업무와 관리자 승인·계정 관리 권한을 구분했습니다. | [#18 · 병합](https://github.com/dudco/sea-the-answer/pull/18) |
-| 모델 연결 성공과 답변 품질을 구분하기 어려움 | 한국어 고정 근거 **16사례**와 평가 CLI를 추가해 입력·코드 해시, 오류 유형, 소요 시간, 인용 일치를 기록했습니다. 재로그인 직후 보고서 생성 오류도 수정하고 지연 응답 회귀를 추가했습니다. | [#20 · 병합](https://github.com/dudco/sea-the-answer/pull/20) |
-| 표·차트 요청이 문장으로만 표시되고 모델 입력량이 늘어남 | 행별 인용을 갖춘 문서 표와 DB에 저장된 운항 기록 차트를 API·화면에 연결했습니다. 입력·표시·호출 시간 제한, 입력량 평가와 저장된 답변의 사람 검토 CLI를 추가했습니다. | [#22 · 병합](https://github.com/dudco/sea-the-answer/pull/22) |
-| 기능 변경마다 실행·검증 범위를 확인하기 어려움 | backend pytest, frontend 테스트·빌드, 격리된 Docker Compose 브라우저 검증을 GitHub Actions로 구성했습니다. **2026-11-04 팀 `main`에 병합되었습니다.** | [#14 · 병합](https://github.com/dudco/sea-the-answer/pull/14) |
-| 운항 시나리오를 같은 조건으로 재현하기 어려움 | 인천–포트사이드 편도·왕복 시뮬레이터와 CSV/JSON 내보내기, 기존 관리자 API 게시 도구를 구현했습니다. 왕복 **60건**은 가상 기록이며 귀항 **32건**은 가상 예상으로 구분합니다. | [#26 · 병합](https://github.com/dudco/sea-the-answer/pull/26) |
+| 업무지원 MVP | 문서 검색·근거 확인·운항 계산·보고서 저장 API와 화면 흐름을 연결했습니다. | [#1](https://github.com/dudco/sea-the-answer/pull/1) |
+| API·데이터베이스 | API를 FastAPI로 전환하고 PostgreSQL 초기 스키마와 SQLite 이전 도구를 구성했습니다. 일관된 백업, 복구 중 요청 차단, 동시 수정 시 버전 충돌 검사도 적용했습니다. | [#7](https://github.com/dudco/sea-the-answer/pull/7) |
+| LLM 연동과 근거 검증 | OpenAI 호환 모델 연결과 공급자별 인증을 구성했습니다. JSON 형식·근거 ID·원문 인용을 검증하고, 생성에 실패했을 때 원문 발췌를 제공하는 흐름을 보완했습니다. | [#13](https://github.com/dudco/sea-the-answer/pull/13) · [#20](https://github.com/dudco/sea-the-answer/pull/20) |
+| 계정과 서버 권한 | 선원·관리자 개인 로그인, 최초 비밀번호 변경, 세션 만료·회수 및 서버 권한 검사를 구현했습니다. | [#18](https://github.com/dudco/sea-the-answer/pull/18) |
+| 한국어 평가와 답변 표시 | 고정 근거 16개 사례와 평가 CLI를 추가했습니다. 문서 근거 표와 운항 차트를 연결하고, 입력량·응답 시간 제어와 저장 답변의 사람 검토 기능을 구현했습니다. 재로그인 직후 보고서 생성 오류도 수정했습니다. | [#20](https://github.com/dudco/sea-the-answer/pull/20) · [#22](https://github.com/dudco/sea-the-answer/pull/22) |
+| 가상 항차와 선박 질의 | 인천–포트사이드 항차 시뮬레이터와 CSV·JSON 내보내기, 관리자 API 게시 도구를 만들었습니다. 선박 약칭, 지정 날짜 위치, 동일 대화의 선박·기간 조건 재사용을 구현했습니다. | [#26](https://github.com/dudco/sea-the-answer/pull/26) · [#32](https://github.com/dudco/sea-the-answer/pull/32) |
+| 후속 계산과 시연 검증 | 같은 사용자의 동일 대화에서 완료된 계산 입력을 불러와 지정한 값만 바꾸도록 했습니다. 문서 목록 조회 뒤의 보고서 오분류를 수정하고, 인증 API로 6개 시나리오를 재현하며 도구 실행 실패를 구분하는 CLI를 추가했습니다. | [#36](https://github.com/dudco/sea-the-answer/pull/36) · [#39](https://github.com/dudco/sea-the-answer/pull/39) · [#46](https://github.com/dudco/sea-the-answer/pull/46) |
+| 자동 검증 | GitHub Actions로 백엔드 테스트, 프런트엔드 테스트·빌드, 격리된 Docker 브라우저 통합 검증을 구성했습니다. | [#14](https://github.com/dudco/sea-the-answer/pull/14) |
 
-### 검토 중인 후속 작업
+## 대표 사례 — 문서 조회 뒤에도 이전 계산 이어가기
 
-[**#32 · 선박 약칭·과거 날짜 위치 조회·후속 질문 문맥**](https://github.com/dudco/sea-the-answer/pull/32)은 **열린 PR이며 팀 `main`에 아직 병합되지 않았습니다.** 질문에 지정한 날짜만 조회하고, 같은 소유 대화의 검증된 선박·기간을 이어받도록 보완했습니다. 해당 날짜의 기록이 없으면 다른 날짜의 좌표로 대신 답하지 않도록 했습니다.
+사용자가 연료를 100t에서 200t으로 바꾸고 문서 목록을 조회한 뒤 “아까 그 계산에서 거리만 1000nm로 바꾸면?”이라고 질문하면, 서버는 동일 대화의 완료된 계산 실행 기록을 불러옵니다. 명시한 거리만 갱신하고 연료·배출계수·재화중량은 유지합니다. 결과에 어떤 입력을 바꾸고 유지했는지, 어떤 계산을 이어받았는지도 기록합니다.
 
-## 검증 근거와 한계
+**2026년 12월 15일 팀 서버 인증 API 검증**
 
-아래는 **각 PR에 기록된 당시 결과**이며, 이번 README 수정에서 테스트를 새로 실행한 결과가 아닙니다. 서로 다른 커밋·환경·검사 범위의 수치를 합산하지 않습니다.
+- 후속 계산 시나리오 **6/6** 통과. 연료 200t과 배출계수 3.114를 유지한 채 거리를 2,000해리에서 1,000해리로 바꾸면 CO₂는 **622.8t**, 참고 탄소집약도는 **10.38 → 20.76gCO₂/(DWT·nm)**로 반환됐습니다.
+- 새 대화에서는 계산 조건을 다시 요청하고, 원래 대화로 돌아가 배출계수만 변경하면 기존 연료·거리 조건을 이어받는 것을 확인했습니다.
+- 해답 2호의 **2026년 11월 9일 포트사이드 입항·정박**을 지정 날짜의 가상 기록에서 조회했습니다. 같은 질의의 비로그인 요청은 HTTP 401로 차단됐습니다.
 
-| 기준 | 기록된 검증 | 해석 범위 |
-|---|---|---|
-| [#20 · 2026-10-28~29](https://github.com/dudco/sea-the-answer/pull/20) | 실제 PostgreSQL 격리 DB의 backend/scripts **533 통과·4 건너뜀**, frontend **20 통과·production 빌드**, Compose/브라우저 **8 통과** | 브라우저 8건은 실제 API·DB 업무 흐름 1건과 모의 API UI 7건입니다. 이 실행에서는 모델을 비활성화했습니다. |
-| [#22 · 팀 통합 CI](https://github.com/dudco/sea-the-answer/actions/runs/41779440709) | PostgreSQL의 backend/scripts **682 통과·4 건너뜀**, frontend **26 통과·production 빌드**, Docker e2e **12 통과** | e2e 12건은 실제 DB 업무 흐름 1건과 모의 API UI 11건입니다. DB 운항 기록의 차트 값·문서 표·인용 열람을 확인했습니다. 건너뛴 4건은 별도 해사 데이터셋이 필요한 검사입니다. |
-| [#26 · 가상 운항 재현](https://github.com/dudco/sea-the-answer/pull/26) | 로컬 집중 테스트 **45 통과**, 왕복 60건 대조, UTC 날짜별 누적·CSV 반입 검사 | 실제 운항의 정확도나 미래 항로 예측 성능을 검증한 결과가 아닙니다. |
-| [#32 · 2026-11-17 PR CI](https://github.com/dudco/sea-the-answer/actions/runs/44025874504) | 커밋 `973c3af`의 backend **1,321 통과·105 건너뜀**, frontend **40 통과·production 빌드**, Docker e2e **39 통과** | **미병합 PR의 결과**입니다. 모델 선택 fixture, 모델 미설정 경로와 모의 API UI를 포함하며 실제 LLM 정확도나 운영 배포 결과를 뜻하지 않습니다. 건너뜀에는 추가 데이터·검색 엔진 등 선택 환경 조건이 포함됩니다. |
+[후속 계산 검증 CLI](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/scripts/verify_calculation_context.py) · [후속 계산 회귀 수정 내역](https://github.com/dudco/sea-the-answer/pull/46)
 
-실제 Ollama의 가상 한국어 단문 생성·원문 인용과 모델 오류 시 발췌 전환, 컨테이너 → 호스트 연결은 #20에서 확인했습니다. 그러나 **일반 한국어 답변 품질 개선은 입증하지 못했습니다.** #22의 `qwen2.5:3b` 입력량 시험 3건은 시간 초과 2건과 기술적 인용 통과 1건이었고, 인용을 통과한 답변에도 기대 사실 누락이 있었습니다. 실제 모델 생성 표의 성공도 확인하지 못했습니다. 연결·형식·인용 검사와 의미적 정답성은 구분하며, 의미 품질은 사람이 근거와 대조해 검토합니다.
+## 시연 데이터와 팀 최종 평가
 
-자세한 환경·실패·미검증 범위는 각 PR과 [팀 변경 이력](https://github.com/dudco/sea-the-answer/blob/main/docs/changelog.md)에 기록되어 있습니다.
+**개인 시연 데이터**를 위해 인천–포트사이드 가상 왕복 기록 **60건**을 재현했습니다. 이 중 귀항 32건에는 가상 예상 표시를 붙였습니다. 12월 15일 위치 검증에서는 이 시나리오에 저장된 과거 날짜를 조회했습니다. [왕복 시뮬레이터](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/scripts/simulate_round_trip.py) · [시연 자료 게시 도구](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/scripts/publish_simulated_voyage.py)
 
-## 현재 팀 앱의 범위
+**팀 최종 평가**는 12월 16일 `51c8e5b`, Ollama `qwen3.6:35b` 환경에서 수행했습니다. 팀 최종보고서 8.2절 기준으로 17개 항목 중 **14개**가 합격했습니다. 일반 질의 20건의 **P95 3.05초**, 검색 **Recall@5 27/30**, 답변·출처 일치 **16/30**을 기록했습니다. 기능 분기 18/20, 답변·출처 일치 16/30, 한·영 질의 15/20은 각 합격 기준에 미달했습니다. [팀 평가 질의 세트](https://github.com/dudco/sea-the-answer/blob/4a625b45f4904ef589e7aea0d180087ceefe4410/scripts/fixtures/acceptance/README.md) · [평가 근거 확정 PR](https://github.com/dudco/sea-the-answer/pull/54)
 
-아래는 **2026-11-18에 확인한 팀 README 기준의 전체 구현 범위**입니다. 제 개인 기여는 위 PR 표를 기준으로 확인할 수 있습니다.
+## 검토할 코드와 문서
 
-| 영역 | 팀 문서에 정리된 현재 구현 |
+| 내용 | 링크 |
 |---|---|
-| 화면·실행 | Next.js / React → FastAPI → PostgreSQL, Docker Compose로 실행 |
-| 문서 검색 | 권한·활성 개정·선택 문서 범위를 확인하고 BM25와 로컬 E5 벡터 결과를 RRF로 결합. 키워드 검색은 OpenSearch/Nori 사용 |
-| 답변·표시 | 원문 발췌와 선택적 OpenAI 호환 LLM, JSON·근거 ID·원문 인용 검증, 문서 근거 표·DB에 저장된 운항 기록 차트 |
-| 업무 | 통합 질문·운항 조회·비교, 업무 스킬, Noon/MRV 검토 초안, 편집·검토 요청·관리자 승인 |
-| 운영 | 개인 계정·역할, 변경·질의 로그, 버전 충돌 검사, 백업·복구, CI |
+| 설치·실행·이용 | [팀 README](https://github.com/dudco/sea-the-answer#readme) · [사용자 안내](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/docs/user-guide.md) |
+| LLM·인증·표·차트 | [모델 공급자 명세](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/docs/specs/llm-provider.md) · [인증 명세](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/docs/specs/authentication.md) · [답변 표시 명세](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/docs/specs/answer-presentation.md) |
+| 한국어 근거 평가 | [평가 CLI](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/scripts/evaluate_llm.py) · [고정 근거 사례](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/scripts/fixtures/korean-llm-eval.json) · [사람 검토 CLI](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/scripts/review_llm.py) |
+| CI 및 개선 기록 | [후속 계산 수정 CI](https://github.com/dudco/sea-the-answer/actions/runs/48039324190) · [팀 변경 이력](https://github.com/dudco/sea-the-answer/blob/51c8e5b2413317a2845851e031b3ab1b2869a785/docs/changelog.md) |
 
-공식 CII 계산, 규정 적용 자동 판정, DOCX·PPT 등록은 아직 연결 전입니다. 선택적 항구·선석 참조 기능은 공개 수치와 지침의 부분 비교이며 실제 입항 승인을 산정하지 않습니다. 상세 설정과 최신 범위는 [팀 README](https://github.com/dudco/sea-the-answer#readme)를 따릅니다.
-
-## 코드와 문서 살펴보기
-
-| 확인할 내용 | 바로가기 |
-|---|---|
-| 설치·실행·개발·테스트 | [팀 README](https://github.com/dudco/sea-the-answer#readme) |
-| 서비스 경계·요청 흐름 | [시스템 구조](https://github.com/dudco/sea-the-answer/blob/main/docs/architecture.md) |
-| 계정·권한 설계 | [인증 명세](https://github.com/dudco/sea-the-answer/blob/main/docs/specs/authentication.md) · [ADR 0016](https://github.com/dudco/sea-the-answer/blob/main/docs/adr/0016-crew-admin-authentication.md) |
-| 모델 공급자·인용 검증 계약 | [LLM 명세](https://github.com/dudco/sea-the-answer/blob/main/docs/specs/llm-provider.md) |
-| 한국어 고정 근거 평가 | [평가 코드](https://github.com/dudco/sea-the-answer/blob/main/scripts/evaluate_llm.py) · [16사례](https://github.com/dudco/sea-the-answer/blob/main/scripts/fixtures/korean-llm-eval.json) |
-| 표·차트와 입력량·의미 검토 | [표시 계약](https://github.com/dudco/sea-the-answer/blob/main/docs/specs/answer-presentation.md) · [입력량 평가](https://github.com/dudco/sea-the-answer/blob/main/scripts/evaluate_llm_load.py) · [사람 검토 CLI](https://github.com/dudco/sea-the-answer/blob/main/scripts/review_llm.py) |
-| 가상 운항 재현 | [왕복 시뮬레이터](https://github.com/dudco/sea-the-answer/blob/main/scripts/simulate_round_trip.py) · [게시 도구](https://github.com/dudco/sea-the-answer/blob/main/scripts/publish_simulated_voyage.py) |
-| 전체 문서·검증 이력 | [문서 목록](https://github.com/dudco/sea-the-answer/blob/main/docs/README.md) · [변경 이력](https://github.com/dudco/sea-the-answer/blob/main/docs/changelog.md) |
-
-실행하려면 **팀 저장소**를 내려받아 팀 README의 관리자 초기 설정과 Docker 실행 절차를 따르세요. 공개 기본 비밀번호는 없으며 개인 관리자 설정이 필요합니다.
+*PR 및 프로젝트 상태 확인 · 2026년 12월 17일*
